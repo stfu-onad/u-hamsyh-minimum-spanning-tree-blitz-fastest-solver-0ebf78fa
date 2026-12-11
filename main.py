@@ -23,20 +23,18 @@ def solve() -> None:
         in_path = os.path.join(input_dir, names[0])
     with open(in_path, "rb") as f:
         data = f.read().split()
-    nums = list(map(int, data))
-    n = nums[0]
-    m = nums[1] if len(nums) > 1 else 0
+    it = iter(map(int, data))
+    n = next(it)
+    m = next(it, 0)
     if n == 1:
         answer = 0
     else:
         edges = []
         append = edges.append
-        idx = 2
         for _ in range(m):
-            u = nums[idx]
-            v = nums[idx + 1]
-            w = nums[idx + 2]
-            idx += 3
+            u = next(it)
+            v = next(it)
+            w = next(it)
             if u != v:
                 append((w, u, v))
         edges.sort()
